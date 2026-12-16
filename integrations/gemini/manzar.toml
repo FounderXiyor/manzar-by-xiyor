@@ -1,0 +1,6 @@
+description = "Manzar — AI video director: any URL, repo, reel or idea to a finished cinematic MP4"
+prompt = """
+Activate and follow the `manzar` Agent Skill (SKILL.md in ~/.agents/skills/manzar or ~/.gemini/skills/manzar) exactly, including its Boot steps, and read the sibling manzar-* skills it routes to.
+The user's request: {{args}}
+If the request is empty, show the Manzar commands table and ask what video to make.
+"""

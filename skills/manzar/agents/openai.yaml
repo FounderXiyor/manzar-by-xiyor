@@ -1,0 +1,9 @@
+interface:
+  display_name: "Manzar — AI video director"
+  short_description: "Any URL, repo, reel or idea → a finished cinematic MP4 (voice, music, 3D, QA)."
+  icon_small: "./assets/brand/manzar-icon.png"
+  icon_large: "./assets/brand/manzar-icon.png"
+  brand_color: "#7C3AED"
+  default_prompt: "Use $manzar to make a 30 second cinematic promo for "
+policy:
+  allow_implicit_invocation: true

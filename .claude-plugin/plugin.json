@@ -1,12 +1,12 @@
 {
-  "name": "xiyor",
-  "description": "XIYOR: an AI video director. Turns a URL, a code project, raw footage or one line into a finished cinematic MP4, and checks it before delivery.",
-  "version": "1.7.1",
+  "name": "manzar",
+  "description": "Manzar: an AI video director. Turns a URL, a code project, raw footage or one line into a finished cinematic MP4, and checks it before delivery.",
+  "version": "2.0.0",
   "author": {
     "name": "XIYOR"
   },
   "license": "MIT",
-  "icon": "skills/xiyor/assets/brand/xiyor-mark.png",
+  "icon": "skills/manzar/assets/brand/manzar-icon.png",
   "keywords": [
     "video",
     "motion-graphics",
@@ -18,6 +18,6 @@
     "whisper",
     "elevenlabs"
   ],
-  "homepage": "https://github.com/FounderXiyor/skill-by-xiyor",
-  "repository": "https://github.com/FounderXiyor/skill-by-xiyor"
+  "homepage": "https://github.com/FounderXiyor/manzar-by-xiyor",
+  "repository": "https://github.com/FounderXiyor/manzar-by-xiyor"
 }

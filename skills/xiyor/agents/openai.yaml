@@ -1,9 +1,0 @@
-interface:
-  display_name: "XIYOR — AI video director"
-  short_description: "Any URL, repo, reel or idea → a finished cinematic MP4 (voice, music, 3D, QA)."
-  icon_small: "./assets/brand/xiyor-mark.png"
-  icon_large: "./assets/brand/xiyor-mark.png"
-  brand_color: "#7C3AED"
-  default_prompt: "Use $xiyor to make a 30 second cinematic promo for "
-policy:
-  allow_implicit_invocation: true

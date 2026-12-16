@@ -1,24 +1,24 @@
 {
-  "name": "xiyor",
+  "name": "manzar",
   "owner": { "name": "XIYOR" },
   "metadata": {
-    "description": "XIYOR: an AI video director. Brand films, talking-head edits, designed captions, phone-first sound, independent audits and final-MP4 verification.",
-    "version": "1.7.1"
+    "description": "Manzar: an AI video director. Brand films, talking-head edits, designed captions, phone-first sound, independent audits and final-MP4 verification.",
+    "version": "2.0.0"
   },
   "plugins": [
     {
-      "name": "xiyor",
-      "description": "The full XIYOR video studio: the core director skill plus brand film, talking head, captions, sound, audit and teaser skills.",
+      "name": "manzar",
+      "description": "The full Manzar video studio: the core director skill plus brand film, talking head, captions, sound, audit and teaser skills.",
       "source": "./",
       "strict": false,
       "skills": [
-        "./skills/xiyor",
-        "./skills/xiyor-brand-film",
-        "./skills/xiyor-talking-head",
-        "./skills/xiyor-captions",
-        "./skills/xiyor-sound",
-        "./skills/xiyor-audit",
-        "./skills/xiyor-teaser"
+        "./skills/manzar",
+        "./skills/manzar-brand-film",
+        "./skills/manzar-talking-head",
+        "./skills/manzar-captions",
+        "./skills/manzar-sound",
+        "./skills/manzar-audit",
+        "./skills/manzar-teaser"
       ]
     }
   ]

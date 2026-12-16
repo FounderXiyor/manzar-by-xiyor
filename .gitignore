@@ -5,11 +5,11 @@ __pycache__/
 *.pyc
 .venv/
 # personal taste and project history stay private; lessons.md is shareable
-skills/xiyor/learnings/preferences.md
-skills/xiyor/learnings/projects.md
-skills/xiyor/learnings/films.md
+skills/manzar/learnings/preferences.md
+skills/manzar/learnings/projects.md
+skills/manzar/learnings/films.md
 # generated at setup
-skills/xiyor/assets/sfx/*.wav
+skills/manzar/assets/sfx/*.wav
 # film work never belongs in the skill repo
 **/frames/
 **/snaps/

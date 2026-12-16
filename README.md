@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="skills/xiyor/assets/brand/xiyor-logo.png" width="380" alt="XIYOR">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="skills/manzar/assets/brand/manzar-logo-dark.png">
+    <img src="skills/manzar/assets/brand/manzar-logo-light.png" width="520" alt="Manzar by XIYOR">
+  </picture>
 </p>
 
 <h3 align="center">An AI video director for coding agents</h3>
@@ -21,10 +24,10 @@
 <br>
 
 ```text
-/xiyor 30 second launch film for mybrand.com, calm voice, end on the URL
+/manzar 30 second launch film for mybrand.com, calm voice, end on the URL
 ```
 
-XIYOR works like a small studio inside your agent:
+Manzar works like a small studio inside your agent:
 - **It researches** your site, code or footage before it writes a word.
 - **It invents** a new concept for every film, writes and voices the script, scores it, and builds the picture.
 - **It audits** every frame and the mix with independent reviewers.
@@ -34,49 +37,49 @@ Everything runs on your machine. Paid services are optional and always estimated
 
 ## Skills
 
-XIYOR is a set of [Agent Skills](https://agentskills.io): one core skill that holds the engine, plus specialists that each know one craft. Your agent loads only what a job needs.
+Manzar is a set of [Agent Skills](https://agentskills.io): one core skill that holds the engine, plus specialists that each know one craft. Your agent loads only what a job needs.
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/readme/skills-dark.svg">
-    <img src="assets/readme/skills-light.svg" width="100%" alt="The core xiyor skill connected to six specialist skills">
+    <img src="assets/readme/skills-light.svg" width="100%" alt="The core manzar skill connected to six specialist skills">
   </picture>
 </p>
 
 | Skill | Purpose |
 |---|---|
-| [xiyor](skills/xiyor) | The core: commands, the pipeline, the render engine, all tools, memory and hard rules. Routes each job to the specialists. |
-| [xiyor-brand-film](skills/xiyor-brand-film) | Promos, launch films, ads and explainers made from a website, product, repo or idea. |
-| [xiyor-talking-head](skills/xiyor-talking-head) | Editing your own footage: talking heads, interviews, vlogs, podcasts. |
-| [xiyor-captions](skills/xiyor-captions) | Designed, burned-in captions in any language or script, plus `.srt` / `.vtt`. |
-| [xiyor-sound](skills/xiyor-sound) | Voice, music, sound effects, and a mix that holds up on a phone speaker. |
-| [xiyor-audit](skills/xiyor-audit) | Automated QA, four independent sub-agent auditors, and verification of the final MP4. |
-| [xiyor-teaser](skills/xiyor-teaser) | A 9:16 cut-down of a finished film, with no new credits. |
+| [manzar](skills/manzar) | The core: commands, the pipeline, the render engine, all tools, memory and hard rules. Routes each job to the specialists. |
+| [manzar-brand-film](skills/manzar-brand-film) | Promos, launch films, ads and explainers made from a website, product, repo or idea. |
+| [manzar-talking-head](skills/manzar-talking-head) | Editing your own footage: talking heads, interviews, vlogs, podcasts. |
+| [manzar-captions](skills/manzar-captions) | Designed, burned-in captions in any language or script, plus `.srt` / `.vtt`. |
+| [manzar-sound](skills/manzar-sound) | Voice, music, sound effects, and a mix that holds up on a phone speaker. |
+| [manzar-audit](skills/manzar-audit) | Automated QA, four independent sub-agent auditors, and verification of the final MP4. |
+| [manzar-teaser](skills/manzar-teaser) | A 9:16 cut-down of a finished film, with no new credits. |
 
 ## Install
 
 ```bash
 # macOS / Linux
-git clone https://github.com/FounderXiyor/skill-by-xiyor
-bash skill-by-xiyor/install.sh
+git clone https://github.com/FounderXiyor/manzar-by-xiyor
+bash manzar-by-xiyor/install.sh
 ```
 
 ```powershell
 # Windows
-git clone https://github.com/FounderXiyor/skill-by-xiyor
-powershell -ExecutionPolicy Bypass -File skill-by-xiyor\install.ps1
+git clone https://github.com/FounderXiyor/manzar-by-xiyor
+powershell -ExecutionPolicy Bypass -File manzar-by-xiyor\install.ps1
 ```
 
-The installer copies all skills to `~/.claude/skills` and `~/.agents/skills`, adds a `/xiyor` command where your agent supports one, and sets up a private Python environment, a free local voice, the renderer and a sound-effects kit.
+The installer copies all skills to `~/.claude/skills` and `~/.agents/skills`, adds a `/manzar` command where your agent supports one, and sets up a private Python environment, a free local voice, the renderer and a sound-effects kit.
 
 **Claude Code plugin:** the same skills, without the installer.
 
 ```text
-/plugin marketplace add FounderXiyor/skill-by-xiyor
-/plugin install xiyor@xiyor
+/plugin marketplace add FounderXiyor/manzar-by-xiyor
+/plugin install manzar@manzar
 ```
 
-Then run `/xiyor setup` once.
+Then run `/manzar setup` once.
 
 **Requirements:** Python 3.10+, Node 18+, ffmpeg, Chrome or Edge.
 
@@ -91,24 +94,24 @@ See [INSTALL.md](INSTALL.md) for per-agent details.
 
 | Command | What it does |
 |---|---|
-| `/xiyor <request>` | The full pipeline, from research to a verified MP4. |
-| `/xiyor edit <footage>` | Turns raw clips into a finished edit. |
-| `/xiyor captions <video>` | Captions only, burned in, plus sidecar files. |
-| `/xiyor autopilot <request>` | Hands-off. Asks only about pronunciation, money and logins. |
-| `/xiyor audit` · `/xiyor verify <mp4>` | Independent review · a check of the final file. |
-| `/xiyor music <file \| taste \| none>` | Your track cut to the beat, a described taste, or no music. |
-| `/xiyor teaser` | A 9:16 reel from the last film. |
-| `/xiyor fix <issue>` | Changes one thing and re-renders only the affected frames. |
-| `/xiyor learn <note>` | Teaches it your taste for next time. |
-| `/xiyor setup` · `/xiyor doctor` | Installs everything · shows what works on this machine. |
+| `/manzar <request>` | The full pipeline, from research to a verified MP4. |
+| `/manzar edit <footage>` | Turns raw clips into a finished edit. |
+| `/manzar captions <video>` | Captions only, burned in, plus sidecar files. |
+| `/manzar autopilot <request>` | Hands-off. Asks only about pronunciation, money and logins. |
+| `/manzar audit` · `/manzar verify <mp4>` | Independent review · a check of the final file. |
+| `/manzar music <file \| taste \| none>` | Your track cut to the beat, a described taste, or no music. |
+| `/manzar teaser` | A 9:16 reel from the last film. |
+| `/manzar fix <issue>` | Changes one thing and re-renders only the affected frames. |
+| `/manzar learn <note>` | Teaches it your taste for next time. |
+| `/manzar setup` · `/manzar doctor` | Installs everything · shows what works on this machine. |
 
-In Codex and ChatGPT desktop, type `$xiyor`; in Gemini CLI and Cursor, `/xiyor`.
+In Codex and ChatGPT desktop, type `$manzar`; in Gemini CLI and Cursor, `/manzar`.
 
 ```text
-/xiyor launch film for this repo, plus a 9:16 teaser
-/xiyor edit ./clips — 45 s reel, Urdu speech with Roman Urdu captions, I have SRT files
-/xiyor captions ./interview.mp4 --look editorial
-/xiyor autopilot 60 s explainer for this API, decide everything
+/manzar launch film for this repo, plus a 9:16 teaser
+/manzar edit ./clips — 45 s reel, Urdu speech with Roman Urdu captions, I have SRT files
+/manzar captions ./interview.mp4 --look editorial
+/manzar autopilot 60 s explainer for this API, decide everything
 ```
 
 ## How it works
@@ -152,13 +155,13 @@ In Codex and ChatGPT desktop, type `$xiyor`; in Gemini CLI and Cursor, `/xiyor`.
   - timed to where the speech actually starts.
 - **Sound:** music sits 12–20 dB under speech in the band a phone actually plays; loudness is −14 LUFS with a true peak of −1 dBTP or lower.
 - **Delivery:** a stale soundtrack, a missing frame, a black first frame or a locked output file stops the export instead of shipping.
-- **Known mistakes:** a list of what to avoid, check and ask, per type of video, read at the start of every job ([mistakes.md](skills/xiyor/references/mistakes.md)).
+- **Known mistakes:** a list of what to avoid, check and ask, per type of video, read at the start of every job ([mistakes.md](skills/manzar/references/mistakes.md)).
 
 ## Memory
 
-XIYOR remembers how you like your films and gets better with every project. Everything is stored as plain Markdown on your machine, which you can read or edit any time.
+Manzar remembers how you like your films and gets better with every project. Everything is stored as plain Markdown on your machine, which you can read or edit any time.
 
-- **Your taste:** likes, do's and don'ts, from your feedback or `/xiyor learn <note>`. For example, "no stats before the voice says them".
+- **Your taste:** likes, do's and don'ts, from your feedback or `/manzar learn <note>`. For example, "no stats before the voice says them".
 - **Your films:** each one's rating, and its concept, look and signature moment, so the next film is always a new idea.
 - **Lessons:** fixes for problems it has already solved, so they never happen twice.
 
@@ -191,7 +194,7 @@ Rendering, local voices, local transcription, the synthesized score, QA and veri
 
 **I already have subtitles.** Give it the SRT or VTT. It imports the file, aligns the timings to the audio, and skips transcription.
 
-**Can I edit the result?** Every film is a readable `index.html` and `film.json`. `/xiyor fix make the logo bigger` re-renders only what changed.
+**Can I edit the result?** Every film is a readable `index.html` and `film.json`. `/manzar fix make the logo bigger` re-renders only what changed.
 
 **Which agent works best?** Any agent with shell access. Agents with sub-agents, like Claude Code, run the four audits in parallel.
 
@@ -201,8 +204,8 @@ Rendering, local voices, local transcription, the synthesized score, QA and veri
 
 ## Contributing
 
-Each skill lives in `skills/<name>` with a `SKILL.md` and a `README.md`. The tools are in `skills/xiyor/scripts`, run through `run.py`. Lessons from real projects go in `skills/xiyor/learnings/lessons.md`; mistakes by video type go in `skills/xiyor/references/mistakes.md`. Pull requests are welcome.
+Each skill lives in `skills/<name>` with a `SKILL.md` and a `README.md`. The tools are in `skills/manzar/scripts`, run through `run.py`. Lessons from real projects go in `skills/manzar/learnings/lessons.md`; mistakes by video type go in `skills/manzar/references/mistakes.md`. Pull requests are welcome.
 
 ## License
 
-MIT. Built on GSAP, Puppeteer, FFmpeg, faster-whisper, Kokoro, Qwen3-TTS and more. See [CREDITS](skills/xiyor/CREDITS.md).
+MIT. Built on GSAP, Puppeteer, FFmpeg, faster-whisper, Kokoro, Qwen3-TTS and more. See [CREDITS](skills/manzar/CREDITS.md).

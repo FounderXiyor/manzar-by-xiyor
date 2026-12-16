@@ -1,13 +1,29 @@
-# XIYOR installer for Windows.   usage: powershell -ExecutionPolicy Bypass -File install.ps1 [-Qwen] [-NoSetup] [-Only xiyor,xiyor-captions]
+# Manzar installer for Windows.   usage: powershell -ExecutionPolicy Bypass -File install.ps1 [-Qwen] [-NoSetup] [-Only manzar,manzar-captions]
 # Copies every skill in skills/ to ~/.claude/skills/<name> (Claude) and ~/.agents/skills/<name> (Codex, ChatGPT, Gemini, Cursor, ...),
-# adds /xiyor commands where supported, then runs setup. Mirrors each skill (removes files a new version dropped) but never touches learnings/ (your taste and history), installed node_modules or the generated SFX kit (assets/sfx/*.wav).
-# The specialist skills run on the core skill "xiyor", so it is always installed.
+# adds /manzar commands where supported, then runs setup. Mirrors each skill (removes files a new version dropped) but never touches learnings/ (your taste and history), installed node_modules or the generated SFX kit (assets/sfx/*.wav).
+# The specialist skills run on the core skill "manzar", so it is always installed.
 param([switch]$Qwen, [switch]$NoSetup, [string[]]$Only)
 $ErrorActionPreference = 'Stop'
 $src = Split-Path -Parent $MyInvocation.MyCommand.Path
 $skills = Get-ChildItem (Join-Path $src 'skills') -Directory | Where-Object { Test-Path (Join-Path $_.FullName 'SKILL.md') }
-if ($Only) { $skills = $skills | Where-Object { $Only -contains $_.Name -or $_.Name -eq 'xiyor' } }
+if ($Only) { $skills = $skills | Where-Object { $Only -contains $_.Name -or $_.Name -eq 'manzar' } }
 $roots = @((Join-Path $HOME '.claude\skills'), (Join-Path $HOME '.agents\skills'))
+# Upgrading from the old name (XIYOR, v1.x): carry over your learnings and downloaded models, then retire the old folders
+# (moved, never deleted, to ~/.cache/manzar/retired-xiyor). The Python venv is rebuilt by setup rather than moved.
+$cacheOld = Join-Path $HOME '.cache\xiyor'; $cacheNew = Join-Path $HOME '.cache\manzar'; $retired = Join-Path $cacheNew 'retired-xiyor'
+$stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
+function Move-Retired($p, $tag) { $d = Join-Path $retired $tag; New-Item -ItemType Directory -Force $d | Out-Null
+  $t = Join-Path $d (Split-Path $p -Leaf); if (Test-Path $t) { $t = "$t-$stamp" }; Move-Item $p $t; Write-Host "retired -> $t" }
+if (Test-Path $cacheOld) { New-Item -ItemType Directory -Force $cacheNew | Out-Null
+  Get-ChildItem $cacheOld -Force | Where-Object { $_.Name -ne 'venv' -and -not (Test-Path (Join-Path $cacheNew $_.Name)) } | ForEach-Object { Move-Item $_.FullName $cacheNew } }
+foreach ($r in $roots) {
+  $tag = Split-Path (Split-Path $r) -Leaf
+  $oldL = Join-Path $r 'xiyor\learnings'; $newL = Join-Path $r 'manzar\learnings'
+  if ((Test-Path $oldL) -and -not (Test-Path $newL)) { New-Item -ItemType Directory -Force (Split-Path $newL) | Out-Null; Copy-Item $oldL $newL -Recurse; Write-Host "learnings -> $newL" }
+  Get-ChildItem $r -Directory -ErrorAction SilentlyContinue | Where-Object { $_.Name -eq 'xiyor' -or $_.Name -like 'xiyor-*' } | ForEach-Object { Move-Retired $_.FullName $tag }
+}
+foreach ($f in @((Join-Path $HOME '.gemini\commands\xiyor.toml'), (Join-Path $HOME '.codex\prompts\xiyor.md'), (Join-Path $HOME '.cursor\commands\xiyor.md'))) {
+  if (Test-Path $f) { Move-Retired $f ('commands-' + (Split-Path (Split-Path (Split-Path $f)) -Leaf)) } }
 foreach ($r in $roots) {
   foreach ($s in $skills) {
     $t = Join-Path $r $s.Name
@@ -22,14 +38,14 @@ foreach ($r in $roots) {
   }
 }
 $cmds = @(
-  @{ dir = (Join-Path $HOME '.gemini\commands'); file = 'xiyor.toml'; from = 'integrations\gemini\xiyor.toml' },
-  @{ dir = (Join-Path $HOME '.codex\prompts');   file = 'xiyor.md';   from = 'integrations\codex\xiyor.md' },
-  @{ dir = (Join-Path $HOME '.cursor\commands'); file = 'xiyor.md';   from = 'integrations\cursor\xiyor.md' })
+  @{ dir = (Join-Path $HOME '.gemini\commands'); file = 'manzar.toml'; from = 'integrations\gemini\manzar.toml' },
+  @{ dir = (Join-Path $HOME '.codex\prompts');   file = 'manzar.md';   from = 'integrations\codex\manzar.md' },
+  @{ dir = (Join-Path $HOME '.cursor\commands'); file = 'manzar.md';   from = 'integrations\cursor\manzar.md' })
 foreach ($c in $cmds) {
   if (Test-Path (Split-Path $c.dir)) { New-Item -ItemType Directory -Force $c.dir | Out-Null; Copy-Item (Join-Path $src $c.from) (Join-Path $c.dir $c.file) -Force; Write-Host "command -> $(Join-Path $c.dir $c.file)" }
 }
 if (-not $NoSetup) {
-  $setup = Join-Path $roots[0] 'xiyor\scripts\setup.ps1'
+  $setup = Join-Path $roots[0] 'manzar\scripts\setup.ps1'
   if ($Qwen) { & $setup -Qwen } else { & $setup }
 }
-Write-Host "`nDone. In Claude Code type /xiyor ...   In Codex: `$xiyor ...   In Gemini CLI: /xiyor ..."
+Write-Host "`nDone. In Claude Code type /manzar ...   In Codex: `$manzar ...   In Gemini CLI: /manzar ..."

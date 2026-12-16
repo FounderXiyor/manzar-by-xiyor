@@ -1,6 +1,12 @@
 # Changelog
 
 
+## 2.0.0 (2026-12-16): XIYOR's video director is now **Manzar**
+Manzar (منظر, "MUN-zur": *scene*, *view*) is the new name of the skill. XIYOR stays the maker: **Manzar by XIYOR**.
+- **Commands:** `/manzar` (Claude Code, Gemini CLI, Cursor) and `$manzar` (Codex, ChatGPT desktop). Skill folders are `skills/manzar` and `skills/manzar-*`; the cache is `~/.cache/manzar`; `MANZAR_WHISPER_DEVICE` (the old `XIYOR_WHISPER_DEVICE` still works). The repo is `FounderXiyor/manzar-by-xiyor`; the old URL redirects.
+- **Upgrading keeps everything.** The installers copy your `learnings/` (preferences, projects, films) from the old `xiyor` skill, move downloaded models, voices and browser sessions from `~/.cache/xiyor`, and retire the old skill folders and command files to `~/.cache/manzar/retired-xiyor` (moved, never deleted). Only the Python environment is rebuilt by setup.
+- **`qa_audio` measures a planned silence exactly.** It used half-second blocks, so a short silence beat (under ~1 s) picked up the speech just before it and warned falsely.
+
 ## 1.7.1 (2026-12-16): fixes
 - **Reinstall keeps the SFX kit.** `install.ps1` and `install.sh` mirror each skill but no longer delete the generated `assets/sfx/*.wav`, so a reinstall with `-NoSetup` / `--no-setup` leaves `doctor`'s `sfx-kit` check green. `learnings/` and `scripts/node_modules` are still kept.
 - **`--help` never does work.** `capture_site`, `crawl_site`, `fetch_media`, `render` and `qa_film` print their usage and exit 0 on `-h`/`--help` (even before setup installs puppeteer), and `capture_site`/`crawl_site` reject a first argument that isn't an http(s) or file URL. The Python tools that used to treat `--help` as a path (`brand`, `new_film`, `make_sfx`, `scan_project`, `doctor`, `mix`, `place_vo`, `qa_audio`, `encode`, `sheet`, `contour`, `matte`, `music_bed`) now print their usage instead.
