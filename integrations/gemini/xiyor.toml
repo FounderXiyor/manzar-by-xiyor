@@ -1,0 +1,6 @@
+description = "XIYOR — AI video director: any URL, repo, reel or idea to a finished cinematic MP4"
+prompt = """
+Activate and follow the `xiyor` Agent Skill (SKILL.md in ~/.agents/skills/xiyor or ~/.gemini/skills/xiyor) exactly, including its Boot steps, and read the sibling xiyor-* skills it routes to.
+The user's request: {{args}}
+If the request is empty, show the XIYOR commands table and ask what video to make.
+"""
