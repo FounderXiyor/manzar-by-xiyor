@@ -1,0 +1,19 @@
+node_modules/
+**/scripts/node_modules/
+**/scripts/package-lock.json
+__pycache__/
+*.pyc
+.venv/
+# personal taste and project history stay private; lessons.md is shareable
+skills/xiyor/learnings/preferences.md
+skills/xiyor/learnings/projects.md
+skills/xiyor/learnings/films.md
+# generated at setup
+skills/xiyor/assets/sfx/*.wav
+# film work never belongs in the skill repo
+**/frames/
+**/snaps/
+**/qa/
+*.mp4
+*.wav
+*.mp3

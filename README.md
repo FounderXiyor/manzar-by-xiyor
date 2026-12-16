@@ -37,8 +37,8 @@ XIYOR is a set of [Agent Skills](https://agentskills.io): one core skill that ho
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/skills-dark.svg">
-    <img src=".github/assets/skills-light.svg" width="100%" alt="The core xiyor skill connected to six specialist skills">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/skills-dark.svg">
+    <img src="assets/readme/skills-light.svg" width="100%" alt="The core xiyor skill connected to six specialist skills">
   </picture>
 </p>
 
@@ -114,8 +114,8 @@ In Codex and ChatGPT desktop, type `$xiyor`; in Gemini CLI and Cursor, `/xiyor`.
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/pipeline-dark.svg">
-    <img src=".github/assets/pipeline-light.svg" width="100%" alt="The ten steps: understand, ask, concept, style frames, script, picture, sound, audit, verify, learn">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/pipeline-dark.svg">
+    <img src="assets/readme/pipeline-light.svg" width="100%" alt="The ten steps: understand, ask, concept, style frames, script, picture, sound, audit, verify, learn">
   </picture>
 </p>
 
@@ -137,8 +137,8 @@ In Codex and ChatGPT desktop, type `$xiyor`; in Gemini CLI and Cursor, `/xiyor`.
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/verify-dark.svg">
-    <img src=".github/assets/verify-light.svg" width="100%" alt="Final checks on the MP4: length, frames, loudness, captions, phone playback">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/verify-dark.svg">
+    <img src="assets/readme/verify-light.svg" width="100%" alt="Final checks on the MP4: length, frames, loudness, captions, phone playback">
   </picture>
 </p>
 

@@ -1,0 +1,22 @@
+{
+  "name": "xiyor",
+  "description": "XIYOR: an AI video director. Turns a URL, a code project, raw footage or one line into a finished cinematic MP4, and checks it before delivery.",
+  "version": "1.7.0",
+  "author": {
+    "name": "XIYOR"
+  },
+  "license": "MIT",
+  "keywords": [
+    "video",
+    "motion-graphics",
+    "captions",
+    "talking-head",
+    "editing",
+    "gsap",
+    "ffmpeg",
+    "whisper",
+    "elevenlabs"
+  ],
+  "homepage": "https://github.com/FounderXiyor/skill-by-xiyor",
+  "repository": "https://github.com/FounderXiyor/skill-by-xiyor"
+}
