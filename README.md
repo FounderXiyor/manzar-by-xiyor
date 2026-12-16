@@ -209,3 +209,9 @@ Each skill lives in `skills/<name>` with a `SKILL.md` and a `README.md`. The too
 ## License
 
 MIT. Built on GSAP, Puppeteer, FFmpeg, faster-whisper, Kokoro, Qwen3-TTS and more. See [CREDITS](skills/manzar/CREDITS.md).
+
+## Credits
+
+Manzar is created and maintained by **XIYOR** ([@FounderXiyor](https://github.com/FounderXiyor)).
+
+<p align="center"><sub>Manzar by XIYOR · MIT</sub></p>
