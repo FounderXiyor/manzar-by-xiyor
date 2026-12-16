@@ -1,0 +1,6 @@
+# Keep shell scripts runnable on macOS, Linux and WSL even when cloned on Windows.
+*.sh  text eol=lf
+*.ps1 text eol=crlf
+* text=auto
+*.png binary
+*.svg text

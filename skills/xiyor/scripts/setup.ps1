@@ -34,6 +34,6 @@ if ($Qwen) {
 if (-not (Test-Path (Join-Path $here 'node_modules\puppeteer-core'))) {
   Push-Location $here; if (-not (Test-Path package.json)) { npm init -y | Out-Null }; $env:PUPPETEER_SKIP_DOWNLOAD = '1'; npm i puppeteer-core --silent; Pop-Location
 }
-& $py -I (Join-Path $here 'make_sfx.py') | Out-Null
-& $py -I (Join-Path $here 'doctor.py')
+& $py -I -X utf8 (Join-Path $here 'make_sfx.py') | Out-Null
+& $py -I -X utf8 (Join-Path $here 'doctor.py')
 Write-Host "`nXIYOR ready. Python: $py"

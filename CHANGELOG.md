@@ -33,7 +33,7 @@
 - `encode` stops on missing frames (and prints the ranges to redo), repairs a black frame 0, refuses a stale or wrong-length mix, and writes `-v2` when the output is locked;
 - new `verify` checks the MP4 itself: lengths, black or frozen frames, loudness, words heard vs captions (or timing when the scripts differ), phone intelligibility, and transition frames.
 
-**Repo:** a new minimal README with the official XIYOR logo and mark (`skills/xiyor/assets/brand/`) and three quiet animated diagrams in light and dark versions (`assets/readme/`).
+**Repo:** a new minimal README with the official XIYOR logo and mark (`skills/xiyor/assets/brand/`) and three quiet animated diagrams in light and dark versions (`assets/readme/`), and a Memory section.
 
 **Intake:** style frames before the full build; questions on caption script, where it's watched, music type, and what must never be shown.
 

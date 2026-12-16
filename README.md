@@ -11,6 +11,7 @@
   <a href="#skills">Skills</a> ·
   <a href="#usage">Usage</a> ·
   <a href="#how-it-works">How it works</a> ·
+  <a href="#memory">Memory</a> ·
   <a href="INSTALL.md">Docs</a> ·
   <a href="CHANGELOG.md">Changelog</a>
 </p>
@@ -152,6 +153,18 @@ In Codex and ChatGPT desktop, type `$xiyor`; in Gemini CLI and Cursor, `/xiyor`.
 - **Sound:** music sits 12–20 dB under speech in the band a phone actually plays; loudness is −14 LUFS with a true peak of −1 dBTP or lower.
 - **Delivery:** a stale soundtrack, a missing frame, a black first frame or a locked output file stops the export instead of shipping.
 - **Known mistakes:** a list of what to avoid, check and ask, per type of video, read at the start of every job ([mistakes.md](skills/xiyor/references/mistakes.md)).
+
+## Memory
+
+XIYOR remembers how you like your films and gets better with every project. Everything is stored as plain Markdown on your machine, which you can read or edit any time.
+
+- **Your taste:** likes, do's and don'ts, from your feedback or `/xiyor learn <note>`. For example, "no stats before the voice says them".
+- **Your films:** each one's rating, and its concept, look and signature moment, so the next film is always a new idea.
+- **Lessons:** fixes for problems it has already solved, so they never happen twice.
+
+It reads all of this at the start of every job. A lesson that repeats, or a rule from a film you rated 4 or 5, is promoted into the skill's permanent rules.
+
+Your taste and your film history are private: they never leave your computer and are excluded from git. Only the general lessons are meant to be shared back to the project.
 
 ## Principles
 

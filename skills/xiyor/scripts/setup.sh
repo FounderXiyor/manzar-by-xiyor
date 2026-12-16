@@ -23,6 +23,6 @@ if [ "${1:-}" = "--qwen" ]; then
   "$PY" -m pip install --quiet qwen-tts
 fi
 if [ ! -d "$HERE/node_modules/puppeteer-core" ]; then (cd "$HERE" && [ -f package.json ] || npm init -y >/dev/null; cd "$HERE" && PUPPETEER_SKIP_DOWNLOAD=1 npm i puppeteer-core --silent); fi
-"$PY" -I "$HERE/make_sfx.py" >/dev/null
-"$PY" -I "$HERE/doctor.py" || true
+"$PY" -I -X utf8 "$HERE/make_sfx.py" >/dev/null
+"$PY" -I -X utf8 "$HERE/doctor.py" || true
 echo "XIYOR ready. Python: $PY"
