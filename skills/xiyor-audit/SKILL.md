@@ -4,7 +4,7 @@ description: Independent quality control for a video before delivery. Automated 
 license: MIT
 metadata:
   author: XIYOR
-  version: "1.7.0"
+  version: "1.7.1"
 ---
 
 # XIYOR · Audit and delivery checks

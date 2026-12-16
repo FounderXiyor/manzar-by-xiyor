@@ -3,6 +3,7 @@
 The film is only as good as what you understood. Every analyzer writes a file, and you **read it**. Being "pressured to check everything" means the coverage rules below are not optional.
 
 ## Code project (`scan_project <dir> analysis`)
+- If the folder also holds things that aren't the project (other tools, backups, old renders), skip them: `scan_project <dir> analysis --exclude backups --exclude "tools/*"` (repeatable; folder name or relative path/glob).
 - Read `project.json` → `docs` (README first), `run`, `tests`, `media`, `facts`, `ui_surface`, `git`.
 - Open and read the key source files: the entry point, the core module, and anything named after the product's main idea. You need to understand the *mechanisms* well enough to show them as visuals (e.g. a queue that re-sorts, a lock, a hand-off between processes).
 - **Proof:** test names, test output and benchmarks. If the project can run safely (it has a documented run or test command), run the tests and capture the real terminal output. That beats any claim.

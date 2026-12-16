@@ -1,7 +1,7 @@
 {
   "name": "xiyor",
   "description": "XIYOR: an AI video director. Turns a URL, a code project, raw footage or one line into a finished cinematic MP4, and checks it before delivery.",
-  "version": "1.7.0",
+  "version": "1.7.1",
   "author": {
     "name": "XIYOR"
   },

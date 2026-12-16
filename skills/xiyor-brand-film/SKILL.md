@@ -4,7 +4,7 @@ description: Make a cinematic film ABOUT something, such as a website, product, 
 license: MIT
 metadata:
   author: XIYOR
-  version: "1.7.0"
+  version: "1.7.1"
 ---
 
 # XIYOR · Brand film, promo, launch film, explainer

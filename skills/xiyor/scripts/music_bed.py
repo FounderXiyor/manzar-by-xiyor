@@ -65,6 +65,7 @@ def render_bed(spec, dur, sr=48000):
 
 
 if __name__ == "__main__":
+    if len(sys.argv) < 3 or sys.argv[1] in ("-h", "--help"): print(__doc__); sys.exit(0 if sys.argv[1:2] in (["-h"], ["--help"]) else 1)
     cfg = json.load(open(sys.argv[1], encoding="utf-8")); b = render_bed(cfg["bed"], float(cfg["duration"]))
     with wave.open(sys.argv[2], "wb") as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(48000); w.writeframes((b * 32767).astype("<i2").tobytes())

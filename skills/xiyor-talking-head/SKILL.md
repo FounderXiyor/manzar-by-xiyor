@@ -4,7 +4,7 @@ description: Edit a person's own footage into a finished video. Covers talking h
 license: MIT
 metadata:
   author: XIYOR
-  version: "1.7.0"
+  version: "1.7.1"
 ---
 
 # XIYOR · Talking head and your own footage

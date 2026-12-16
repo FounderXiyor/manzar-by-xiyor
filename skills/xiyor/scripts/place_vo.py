@@ -16,6 +16,7 @@ Prints a table; OVERLAP means the phrase starts before the previous one ended (t
 anything longer: move an anchor time, or merge the two phrases into one segment)."""
 import json, pathlib, re, subprocess, sys, wave
 import numpy as np
+if sys.argv[1:2] in (["-h"], ["--help"]): print(__doc__); sys.exit(0)
 
 cfg_path = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "film.json").resolve()
 root = cfg_path.parent; cfg = json.load(open(cfg_path, encoding="utf-8"))

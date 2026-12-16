@@ -4,7 +4,7 @@ description: The soundtrack of a video: voice placement, the user's own track or
 license: MIT
 metadata:
   author: XIYOR
-  version: "1.7.0"
+  version: "1.7.1"
 ---
 
 # XIYOR · Sound: voice, music, SFX, the mix

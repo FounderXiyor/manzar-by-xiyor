@@ -1,6 +1,7 @@
 """XIYOR · build a brand profile from everything gathered, so the script sounds like THEM and the film looks like THEM.
 
 usage: python brand.py <out dir> [--site site/site.json] [--project analysis/project.json] [--images dir] [--text file ...] [--name "Brand"]
+  --site takes crawl_site's site.json, capture_site's page.json (one page), or a folder holding either.
 writes <out>/brand.json and <out>/brand.md (human-readable profile for the brief).
 
 What it measures (all from real material, nothing invented):
@@ -14,19 +15,33 @@ What it measures (all from real material, nothing invented):
 """
 import collections, json, pathlib, re, sys
 import numpy as np
+if sys.argv[1:2] in (["-h"], ["--help"]): print(__doc__); sys.exit(0)
 
 A = sys.argv[1:]
 if not A: sys.exit(__doc__)
 out = pathlib.Path(A[0]); out.mkdir(parents=True, exist_ok=True)
 opt = lambda k: A[A.index(k) + 1] if k in A else None
 texts, sources, images, fonts, h1s, heads, ctas = [], [], [], collections.Counter(), [], [], collections.Counter()
+titles, logos = [], []
+
+
+def site_pages(arg):   # site.json {"pages": [...]}, a page.json from capture_site, or a folder holding either
+    p = pathlib.Path(arg)
+    files = [p] if p.is_file() else [p / "site.json"] if (p / "site.json").exists() else sorted(p.rglob("page.json")) or sorted(p.rglob("site.json"))
+    if not files: sys.exit(f"--site: no site.json or page.json in {p}")
+    for f in files:
+        s = json.load(open(f, encoding="utf-8"))
+        if "pages" in s:
+            for pg in s["pages"]: yield pg, sorted((f.parent / "pages" / pg.get("slug", "")).glob("*.png")) if pg.get("slug") else []
+        else: yield s, sorted(f.parent.glob("shot-*.png"))
+
+
 if opt("--site"):
-    s = json.load(open(opt("--site"), encoding="utf-8")); base = pathlib.Path(opt("--site")).parent
-    for p in s["pages"]:
-        texts.append(p.get("text", "")); sources.append(p["url"]); h1s += p.get("h1", []); heads += [h.split(": ", 1)[-1] for h in p.get("headings", [])]
+    for p, shots in site_pages(opt("--site")):
+        texts.append(p.get("text", "")); sources.append(p.get("url", opt("--site"))); h1s += p.get("h1", []); heads += [h.split(": ", 1)[-1] for h in p.get("headings", [])]
         for f in p.get("fonts", []): fonts[f] += 1
         for c in p.get("ctas", []): ctas[c.strip().lower()] += 1
-        images += sorted((base / "pages" / p["slug"]).glob("*.png"))
+        images += shots; titles.append((p.get("title") or "", p.get("url", ""))); logos.append((p.get("logo"), p.get("images", [])))
 if opt("--project"):
     pj = json.load(open(opt("--project"), encoding="utf-8"))
     for k, v in pj.get("docs", {}).items(): texts.append(v); sources.append(k)
@@ -95,7 +110,32 @@ for t, src in zip(texts, sources):
 seen = set(); facts = [f for f in facts if not (f["text"].lower() in seen or seen.add(f["text"].lower()))][:200]
 caps = collections.Counter(w for w in words if (w.isupper() and len(w) >= 3) or re.match(r"^[A-Z][a-z]+[A-Z]\w*$", w))
 proper = collections.Counter(m for m in re.findall(r"\b([A-Z][a-zA-Z]+(?:\s[A-Z][a-zA-Z]+){0,2})\b", full) if m.lower() not in COMMON)
-name = opt("--name") or (h1s[0] if h1s else None)
+
+
+def logo_name(l, imgs):   # alt text, aria-label, <title> or <text> of the logo: the wordmark as the site spells it
+    if isinstance(l, dict): l = l.get("alt") or l.get("svg") or l.get("img") or ""
+    if not isinstance(l, str) or not l: return None
+    if l.lstrip().startswith("<"):
+        m = re.search(r'aria-label="([^"]+)"', l) or re.search(r"<title[^>]*>([^<]+)<", l)
+        t = m.group(1) if m else " ".join(re.findall(r"<text[^>]*>([^<]+)<", l))
+    else: t = next((i.get("alt", "") for i in imgs if i.get("src") == l), "") if re.match(r"\w+:", l) else l
+    t = re.sub(r"\s+(logo|logotype|home)$", "", " ".join(t.split()), flags=re.I)
+    return t if 1 < len(t) <= 40 and t.lower() not in ("logo", "home", "homepage") else None
+
+
+def title_name(titles):   # "Dashboard · Acme Co": the segment matching the domain, else shared by most titles, else the first
+    from urllib.parse import urlparse
+    segs = [[x.strip() for x in re.split(r"\s+[·|•–—-]\s+|:\s+", t) if x.strip()] for t, _ in titles if t.strip()]
+    if not segs: return None
+    hosts = {h for _, u in titles for h in (urlparse(u).hostname or "").split(".")[:-1] if len(h) >= 3 and h not in ("www", "app")}
+    for x in (x for ss in segs for x in ss):
+        c = re.sub(r"[^a-z0-9]", "", x.lower())
+        if any(c == h or (len(h) >= 4 and (h in c or c in h)) for h in hosts): return x
+    best = collections.Counter(x for ss in segs for x in set(ss)).most_common(1)[0]
+    return best[0] if len(segs) > 1 and best[1] > 1 else segs[0][0]
+
+
+name = opt("--name") or (h1s[0] if h1s else None) or next(filter(None, (logo_name(l, i) for l, i in logos)), None) or title_name(titles)
 pron = [w for w, _ in caps.most_common(25) if not re.match(r"^(AI|API|CEO|CTO|UI|UX|USA|UK|FAQ|SEO|ERP|SaaS|CSS|HTML|SQL|AWS|IT|PC)$", w)]
 profile = {"name": name, "palette": palette, "fonts": [f for f, _ in fonts.most_common(6)], "voice": voice, "taglines": taglines,
            "ctas": [c for c, _ in ctas.most_common(20)], "facts": facts, "names": [p for p, _ in proper.most_common(40)],

@@ -7,13 +7,13 @@
    export : node render.cjs export <page.html> [--workers 3] [--fps 60] [--from F --to F]   -> <page dir>/frames/f00000.png …
    The stage size comes from the page (OPENER.W/H, set by FORMAT); --size WxH overrides. */
 const path = require('path'), fs = require('fs'), { spawn } = require('child_process');
+const argv = process.argv.slice(2), mode = argv[0], page = argv[1] && path.resolve(argv[1]);
+const opt = k => { const i = argv.indexOf('--' + k); return i > 0 ? argv[i + 1] : undefined; };
+if (!mode || !page || !fs.existsSync(page)) { console.log('usage: render.cjs snap <page.html> t1,t2|every:0.5 | export <page.html> [--workers N] [--fps 60] [--from F --to F] [--size WxH]'); process.exit(/^(-h|--help)$/.test(mode) ? 0 : 1); }
 let puppeteer;
 try { puppeteer = require(path.join(__dirname, 'node_modules', 'puppeteer-core')); }
 catch { console.error('puppeteer-core missing: run the setup script (scripts/setup.ps1 or setup.sh)'); process.exit(1); }
 const { chromePath } = require('./lib/browser.cjs');
-const argv = process.argv.slice(2), mode = argv[0], page = argv[1] && path.resolve(argv[1]);
-const opt = k => { const i = argv.indexOf('--' + k); return i > 0 ? argv[i + 1] : undefined; };
-if (!mode || !page || !fs.existsSync(page)) { console.log('usage: render.cjs snap <page.html> t1,t2|every:0.5 | export <page.html> [--workers N] [--fps 60] [--from F --to F] [--size WxH]'); process.exit(1); }
 const dir = path.dirname(page), FPS = +(opt('fps') || 60), SCALE = +(opt('scale') || 1);
 
 async function open() {

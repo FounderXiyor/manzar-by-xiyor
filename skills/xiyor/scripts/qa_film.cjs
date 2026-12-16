@@ -12,11 +12,11 @@
           · very long single text block on screen · low text/background contrast (sampled)
 */
 const path = require('path'), fs = require('fs'), { execFileSync } = require('child_process');
-const puppeteer = require(path.join(__dirname, 'node_modules', 'puppeteer-core'));
-const { chromePath } = require('./lib/browser.cjs');
 const argv = process.argv.slice(2), page = argv[0] && path.resolve(argv[0]);
 const opt = (k, d) => { const i = argv.indexOf('--' + k); return i > 0 ? +argv[i + 1] : d; };
-if (!page || !fs.existsSync(page)) { console.log('usage: qa_film.cjs <page.html> [--step 0.25] [--min 28]'); process.exit(1); }
+if (!page || !fs.existsSync(page)) { console.log('usage: qa_film.cjs <page.html> [--step 0.25] [--min 28]'); process.exit(/^(-h|--help)$/.test(argv[0]) ? 0 : 1); }
+const puppeteer = require(path.join(__dirname, 'node_modules', 'puppeteer-core'));
+const { chromePath } = require('./lib/browser.cjs');
 const STEP = opt('step', .25), MIN = opt('min', 28), outDir = path.join(path.dirname(page), 'qa'); fs.mkdirSync(outDir, { recursive: true });
 const issues = []; const add = (level, kind, msg, t) => issues.push({ level, kind, msg, t: t == null ? null : +(+t).toFixed(2) });
 
@@ -47,8 +47,12 @@ if (/setInterval\(/.test(scriptBody)) add('WARN', 'determinism', 'setInterval in
     const used = [...new Set([...css.matchAll(/font(?:-family)?:[^;]*?"([^"]+)"/g)].map(m => m[1]))];
     // fonts load lazily (only when something uses them) — force-load each declared family, then judge
     const cands = [...new Set([...fams, ...used])].filter(f => !/^(system-ui|ui-monospace|monospace|sans-serif|serif|Georgia)$/i.test(f));
+    // fonts.check() is true for a family nobody declared (e.g. a misspelt Google Fonts request): count it only if a face
+    // loaded or the machine has it installed (its glyph widths differ from every generic fallback)
+    const ctx = document.createElement('canvas').getContext('2d'), w = f => { ctx.font = `72px ${f}`; return ctx.measureText('mmmmmlliWWQ@#0').width; };
+    const local = f => ['monospace', 'serif', 'sans-serif'].some(g => w(`"${f}", ${g}`) !== w(g));
     const fontsBad = [];
-    for (const f of cands) { try { const got = await document.fonts.load(`32px "${f}"`); if (!got.length && !document.fonts.check(`32px "${f}"`)) fontsBad.push(f); } catch { fontsBad.push(f); } }
+    for (const f of cands) { try { const got = await document.fonts.load(`32px "${f}"`); if (!got.length && !local(f)) fontsBad.push(f); } catch { fontsBad.push(f); } }
     const vids = [...document.querySelectorAll('video')].map(v => ({ src: v.getAttribute('src'), ready: v.readyState, dur: v.duration, err: v.error && v.error.code }));
     return { W: O.W || 1920, H: O.H || 1080, D: O.DURATION, tlDur: O.tl.duration(), format: O.FORMAT || '16x9', fontsBad, vids, clips: O.clipsReady ? O.clipsReady() : true };
   });

@@ -3,6 +3,7 @@ Generated music rarely follows the structure you asked for; read this, then cut 
 usage: python contour.py music.mp3"""
 import subprocess, sys
 import numpy as np
+if sys.argv[1:2] in (["-h"], ["--help"]): print(__doc__); sys.exit(0)
 
 raw = subprocess.run(["ffmpeg", "-v", "error", "-i", sys.argv[1], "-f", "f32le", "-ac", "1", "-ar", "8000", "-"],
                      capture_output=True, check=True).stdout

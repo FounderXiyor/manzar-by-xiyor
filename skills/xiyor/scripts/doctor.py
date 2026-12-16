@@ -8,6 +8,7 @@ The ElevenLabs *connector* (MCP tools like creative_generate_speech) can't be se
 own tool list for it and prefers it when present.
 """
 import importlib.util as iu, json, os, pathlib, shutil, subprocess, sys, urllib.request
+if sys.argv[1:2] in (["-h"], ["--help"]): print(__doc__); sys.exit(0)
 for _s in (sys.stdout, sys.stderr):   # never crash on a console that cannot show a character
     try: _s.reconfigure(errors="replace")
     except Exception: pass

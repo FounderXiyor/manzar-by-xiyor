@@ -10,6 +10,7 @@ Guards (each one is a real shipped mistake):
 Then run `verify <out.mp4> --film film.json --words <captions words.json>` on the result.
 """
 import json, pathlib, shutil, subprocess, sys, wave
+if sys.argv[1:2] in (["-h"], ["--help"]): print(__doc__); sys.exit(0)
 
 d = pathlib.Path(sys.argv[1]).resolve(); out = pathlib.Path(sys.argv[2]).resolve()
 fps = sys.argv[3] if len(sys.argv) > 3 else None; crf = sys.argv[4] if len(sys.argv) > 4 else "15"

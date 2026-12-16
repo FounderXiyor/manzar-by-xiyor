@@ -1,6 +1,8 @@
 """XIYOR · scan a project folder end to end so nothing is missed.
 
-usage: python scan_project.py <project dir> <out dir>
+usage: python scan_project.py <project dir> <out dir> [--exclude <dir name | glob | rel/path> ...]
+  --exclude  (repeatable) skip folders that are not part of the project (other tools, backups, old renders);
+             matched against each folder's name and its path relative to <project dir>, e.g. --exclude backup --exclude "tools/*"
 writes <out>/project.json and prints a readable summary.
 
 It walks EVERY file (skipping dependency/build/VCS folders), and records:
@@ -15,7 +17,8 @@ It walks EVERY file (skipping dependency/build/VCS folders), and records:
   - git: commit count, first/last commit dates, contributors (if git is available)
 Nothing is executed from the project; files are only read.
 """
-import json, os, re, subprocess, sys, collections, pathlib
+import fnmatch, json, os, re, subprocess, sys, collections, pathlib
+if sys.argv[1:2] in (["-h"], ["--help"]): print(__doc__); sys.exit(0)
 
 SKIP_DIRS = {".git", "node_modules", ".venv", "venv", "env", "__pycache__", "dist", "build", ".next", ".nuxt", "out", "target",
              ".cache", ".idea", ".vscode", "coverage", ".turbo", ".parcel-cache", "vendor", "Pods", ".gradle", "bin", "obj", "frames", "snaps"}
@@ -40,12 +43,17 @@ def read(p, n=6000):
 
 
 def main():
-    root = pathlib.Path(sys.argv[1]).resolve(); out = pathlib.Path(sys.argv[2] if len(sys.argv) > 2 else "analysis").resolve()
+    A = sys.argv[1:]; excl = [re.sub(r"^\./", "", A[i + 1].replace("\\", "/")).strip("/") for i, a in enumerate(A[:-1]) if a == "--exclude"]
+    pos = [a for i, a in enumerate(A) if not a.startswith("--") and (i == 0 or A[i - 1] != "--exclude")]
+    if not pos: sys.exit(__doc__)
+    root = pathlib.Path(pos[0]).resolve(); out = pathlib.Path(pos[1] if len(pos) > 1 else "analysis").resolve()
+    skip = lambda rel, d: any(fnmatch.fnmatch(d, x) or fnmatch.fnmatch(rel, x) for x in excl)
     out.mkdir(parents=True, exist_ok=True)
     langs, exts, loc = collections.Counter(), collections.Counter(), collections.Counter()
     files, docs, media, tests, styles = [], [], collections.defaultdict(list), [], []
     for dp, dns, fns in os.walk(root):
-        dns[:] = [d for d in dns if d not in SKIP_DIRS and not d.startswith(".venv")]
+        dr = pathlib.Path(dp).relative_to(root).as_posix(); dr = "" if dr == "." else dr + "/"
+        dns[:] = [d for d in dns if d not in SKIP_DIRS and not d.startswith(".venv") and not skip(dr + d, d)]
         for fn in fns:
             p = pathlib.Path(dp) / fn; rel = str(p.relative_to(root)).replace("\\", "/"); ext = p.suffix.lower()
             try: size = p.stat().st_size
@@ -116,7 +124,7 @@ def main():
                    "recent": g("log", "--format=%s", "-15").splitlines()}
     except Exception: pass
     doc_text = {d: read(root / d, 6000) for d in sorted(docs, key=lambda x: (0 if "readme" in x.lower() else 1, len(x)))[:25]}
-    report = {"root": str(root), "files_total": len(files), "languages_by_files": langs.most_common(), "lines_of_code": loc.most_common(),
+    report = {"root": str(root), "excluded": excl, "files_total": len(files), "languages_by_files": langs.most_common(), "lines_of_code": loc.most_common(),
               "top_extensions": exts.most_common(25), "largest_files": sorted(files, key=lambda x: -x[1])[:15], "ui_surface": ui,
               "run": run, "tests": {"files": tests[:200], "count": len(tests), "names": test_names}, "media": {k: v[:200] for k, v in media.items()},
               "docs": doc_text, "facts": facts, "css_colors": colors.most_common(20), "git": git,

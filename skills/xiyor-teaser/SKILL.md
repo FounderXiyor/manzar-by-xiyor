@@ -4,7 +4,7 @@ description: Cut a 9:16 vertical teaser (15–25 s reel, Short or TikTok) from a
 license: MIT
 metadata:
   author: XIYOR
-  version: "1.7.0"
+  version: "1.7.1"
 ---
 
 # XIYOR · Vertical teaser

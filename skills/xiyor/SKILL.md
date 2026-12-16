@@ -5,7 +5,7 @@ license: MIT
 compatibility: Python 3.10+, Node 18+, ffmpeg, Chrome or Edge, internet for fonts and CDN. Optional ElevenLabs connector or ELEVENLABS_API_KEY; PEXELS_API_KEY or PIXABAY_API_KEY for stock b-roll; NVIDIA GPU for Qwen3-TTS.
 metadata:
   author: XIYOR
-  version: "1.7.0"
+  version: "1.7.1"
 ---
 
 # XIYOR: the video director (core)

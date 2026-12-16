@@ -4,7 +4,7 @@ description: Designed, burned-in captions for any video, plus .srt/.vtt sidecars
 license: MIT
 metadata:
   author: XIYOR
-  version: "1.7.0"
+  version: "1.7.1"
 ---
 
 # XIYOR · Captions

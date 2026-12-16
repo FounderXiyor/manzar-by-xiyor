@@ -13,6 +13,7 @@ model: Robust Video Matting (MobileNetV3, ONNX, ~15 MB) by Lin et al. Downloaded
 """
 import json, pathlib, subprocess, sys, time, urllib.request
 import numpy as np
+if sys.argv[1:2] in (["-h"], ["--help"]): print(__doc__); sys.exit(0)
 
 A = sys.argv[1:]
 if not A: sys.exit(__doc__)

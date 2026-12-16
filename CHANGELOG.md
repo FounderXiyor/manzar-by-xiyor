@@ -1,6 +1,13 @@
 # Changelog
 
 
+## 1.7.1 (2026-12-16): fixes
+- **Reinstall keeps the SFX kit.** `install.ps1` and `install.sh` mirror each skill but no longer delete the generated `assets/sfx/*.wav`, so a reinstall with `-NoSetup` / `--no-setup` leaves `doctor`'s `sfx-kit` check green. `learnings/` and `scripts/node_modules` are still kept.
+- **`--help` never does work.** `capture_site`, `crawl_site`, `fetch_media`, `render` and `qa_film` print their usage and exit 0 on `-h`/`--help` (even before setup installs puppeteer), and `capture_site`/`crawl_site` reject a first argument that isn't an http(s) or file URL. The Python tools that used to treat `--help` as a path (`brand`, `new_film`, `make_sfx`, `scan_project`, `doctor`, `mix`, `place_vo`, `qa_audio`, `encode`, `sheet`, `contour`, `matte`, `music_bed`) now print their usage instead.
+- **`brand --site` accepts a single captured page.** It takes `crawl_site`'s `site.json`, a `capture_site` `page.json` (one page, with its `shot-NN.png` stills), or a folder holding either. When no name is given or found, it takes the brand name from the logo (alt text, aria-label or SVG text), then from the page titles (the part matching the domain, else the part shared by most titles, else the first). `capture_site` now records the logo's alt text.
+- **`scan_project --exclude`.** Repeatable; skips folders by name, relative path or glob (`--exclude backups --exclude "tools/*"`) so unrelated folders don't pollute `project.json` or the brand voice. Excluded patterns are listed in `project.json`.
+- **Brand font names are cleaned before use.** `new_film` turns self-hosted build names into the real family (`Inter Variable`, `Inter VF` → Inter, next/font `__Inter_a1b2c3` → Inter) for the Google Fonts link and the CSS variables; mono families go to the mono slot only, and the brand's own body font (even Inter or Roboto) is used for text. `qa_film` now reports a font that never loaded as an ERROR even when no `@font-face` was declared for it at all (a wrong Google Fonts name used to pass).
+
 ## 1.7.0: seven skills, talking-head lessons, verified delivery
 **Repo layout:** XIYOR is now split like a studio. One core skill (`skills/xiyor`: the director, engine, tools and memory) and six specialists: `xiyor-brand-film`, `xiyor-talking-head`, `xiyor-captions`, `xiyor-sound`, `xiyor-audit` and `xiyor-teaser`. Each has its own `SKILL.md` and `README.md`. The repo is also a Claude Code plugin marketplace (`.claude-plugin/`), and the installers copy every skill.
 

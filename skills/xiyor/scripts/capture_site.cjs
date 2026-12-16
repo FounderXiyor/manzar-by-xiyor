@@ -5,11 +5,11 @@
    inner scroll containers + scroll-snap handled), shot-NN.png (one 2x still per screen), page.json (text, colors, fonts, logo).
    Look at hero.mp4 across its WHOLE length before choosing an in-point: 3D heroes often assemble 10+ s in. */
 const path = require('path'), fs = require('fs'), { execFileSync } = require('child_process');
-const puppeteer = require(path.join(__dirname, 'node_modules', 'puppeteer-core'));
-const { chromePath, GUARD, SCROLLER, sleep } = require('./lib/browser.cjs');
 const argv = process.argv.slice(2), url = argv[0], out = path.resolve(argv[1] || 'capture');
 const opt = (k, d) => { const i = argv.indexOf('--' + k); return i > 0 ? +argv[i + 1] : d; };
-if (!url) { console.log('usage: capture_site.cjs <url> <out dir> [--scroll 24] [--hero 8] [--w 1920 --h 1080]'); process.exit(1); }
+if (!/^(https?|file):\/\//i.test(url || '')) { console.log('usage: capture_site.cjs <url> <out dir> [--scroll 24] [--hero 8] [--w 1920 --h 1080]'); process.exit(/^(-h|--help)$/.test(url) ? 0 : 1); }
+const puppeteer = require(path.join(__dirname, 'node_modules', 'puppeteer-core'));
+const { chromePath, GUARD, SCROLLER, sleep } = require('./lib/browser.cjs');
 const W = opt('w', 1920), H = opt('h', 1080);
 fs.mkdirSync(out, { recursive: true });
 
@@ -29,7 +29,7 @@ fs.mkdirSync(out, { recursive: true });
     const logo = document.querySelector('header img, nav img, a[href="/"] img, [class*=logo] img, [class*=logo] svg, header svg');
     return { url: location.href, title: document.title, text: document.body.innerText.replace(/\n{2,}/g, '\n').slice(0, 30000),
       fonts: Object.entries(fonts).sort((a, b) => b[1] - a[1]).slice(0, 6).map(x => x[0]),
-      logo: logo ? (logo.tagName === 'IMG' ? { img: logo.src } : { svg: logo.outerHTML.slice(0, 20000) }) : null };
+      logo: logo ? (logo.tagName === 'IMG' ? { img: logo.src, alt: logo.alt } : { svg: logo.outerHTML.slice(0, 20000) }) : null };
   });
   info.height = await page.evaluate(`${SCROLLER}; window.__sc.scrollHeight`);
   fs.writeFileSync(path.join(out, 'page.json'), JSON.stringify(info, null, 1));

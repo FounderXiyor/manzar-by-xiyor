@@ -9,11 +9,11 @@
    For live footage of a page (hero intro, eased full-page scroll) run capture_site.cjs on the pages you pick.
    Consent/newsletter popups are hidden locally; nothing is ever accepted, submitted or subscribed. */
 const path = require('path'), fs = require('fs');
-const puppeteer = require(path.join(__dirname, 'node_modules', 'puppeteer-core'));
-const { chromePath, GUARD, SCROLLER, sleep } = require('./lib/browser.cjs');
 const argv = process.argv.slice(2), start = argv[0], out = path.resolve(argv[1] || 'site');
 const opt = (k, d) => { const i = argv.indexOf('--' + k); return i > 0 ? +argv[i + 1] : d; };
-if (!start) { console.log('usage: crawl_site.cjs <url> <out dir> [--max 30] [--stills 6]'); process.exit(1); }
+if (!/^(https?|file):\/\//i.test(start || '')) { console.log('usage: crawl_site.cjs <url> <out dir> [--max 30] [--stills 6]'); process.exit(/^(-h|--help)$/.test(start) ? 0 : 1); }
+const puppeteer = require(path.join(__dirname, 'node_modules', 'puppeteer-core'));
+const { chromePath, GUARD, SCROLLER, sleep } = require('./lib/browser.cjs');
 const MAX = opt('max', 30), STILLS = opt('stills', 6);
 const SKIP = /\.(pdf|zip|png|jpe?g|gif|webp|svg|mp4|mov|mp3|wav|docx?|xlsx?|pptx?)(\?|$)|\/(cdn-cgi|wp-admin|wp-json|login|signin|signup|cart|checkout|account|logout)\b|^mailto:|^tel:|^javascript:/i;
 const slug = u => (new URL(u).pathname.replace(/\/+$/, '') || '/home').replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').slice(0, 60) || 'home';

@@ -26,6 +26,7 @@
    account is recommended because platforms may limit accounts that automate access. Download only what the user
    is allowed to use as reference, and never reuse the footage in a film. */
 const path = require('path'), fs = require('fs'), os = require('os'), { spawnSync } = require('child_process');
+if (!/^([^-]|--(status|login|logout)$)/.test(process.argv[2] || '')) { console.log(fs.readFileSync(__filename, 'utf8').split('*/')[0]); process.exit(/^(-h|--help)$/.test(process.argv[2]) ? 0 : 1); }
 const puppeteer = require(path.join(__dirname, 'node_modules', 'puppeteer-core'));
 const { chromePath, sleep } = require('./lib/browser.cjs');
 const argv = process.argv.slice(2), opt = k => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : undefined; };

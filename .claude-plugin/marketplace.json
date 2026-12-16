@@ -3,7 +3,7 @@
   "owner": { "name": "XIYOR" },
   "metadata": {
     "description": "XIYOR: an AI video director. Brand films, talking-head edits, designed captions, phone-first sound, independent audits and final-MP4 verification.",
-    "version": "1.7.0"
+    "version": "1.7.1"
   },
   "plugins": [
     {

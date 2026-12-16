@@ -6,6 +6,7 @@ Kit: whoosh whoosh-short whoosh-cinematic impact-bass-1 impact-bass-2 hit-metal 
 """
 import pathlib, sys, wave
 import numpy as np
+if sys.argv[1:2] in (["-h"], ["--help"]): print(__doc__); sys.exit(0)
 
 SR = 48000
 rng = np.random.default_rng(1130)

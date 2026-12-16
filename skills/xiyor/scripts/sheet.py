@@ -1,6 +1,7 @@
 """Tile every PNG in a folder into one contact sheet so many frames can be judged in one look.
 usage: python sheet.py <snaps dir> <out.jpg> [cols=3]"""
 import pathlib, subprocess, sys
+if sys.argv[1:2] in (["-h"], ["--help"]): print(__doc__); sys.exit(0)
 
 src, out = pathlib.Path(sys.argv[1]), sys.argv[2]
 cols = int(sys.argv[3]) if len(sys.argv) > 3 else 3

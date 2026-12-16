@@ -12,6 +12,7 @@ WARN   dead air (no voice AND music ducked/muted) > 4 s outside a planned silenc
 """
 import json, pathlib, re, subprocess, sys
 import numpy as np
+if sys.argv[1:2] in (["-h"], ["--help"]): print(__doc__); sys.exit(0)
 
 cfgp = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "film.json").resolve(); root = cfgp.parent
 cfg = json.load(open(cfgp, encoding="utf-8")); D = float(cfg["duration"]); issues = []
